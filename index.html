@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.JANAKIRAMAN | Data Analyst &amp; BCA Data Science Portfolio</title>
+  <meta name="description" content="Immersive Data Analyst portfolio of M.JANAKIRAMAN (BCA Data Science). Explore end-to-end GitHub projects in Python, FastAPI, SQLite, Computer Vision, Quantitative Trade Analytics, and Geospatial Systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Scroll Telemetry Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Interactive Data Constellation Canvas Background -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">M.JANAKIRAMAN</span>
+        <span class="brand-tag">DATA_ANALYST</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#analytics-lab">Analytics Lab</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="openResumeBtn" type="button">
+          <span>Resume</span>
+        </button>
+        <a href="https://github.com/janakiraman-arch" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          GitHub
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>BCA Data Science &bull; Open to Data Analyst Roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">M.JANAKIRAMAN</span>
+          </h1>
+
+          <div class="role-rotator">
+            <span class="role-prefix">&gt;_</span>
+            <span class="role-typed" id="roleTyped">Data Analyst</span>
+            <span class="cursor-blink">|</span>
+          </div>
+
+          <p class="hero-desc">
+            A <strong>BCA Data Science</strong> undergraduate transforming raw datasets, real-time APIs, and biometric/geospatial telemetry into actionable insights, quantitative indicators, and interactive analytics dashboards.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              Explore All 4 GitHub Projects
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <button class="btn btn-glass" id="heroResumeBtn" type="button">
+              View &amp; Print Resume
+            </button>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <div class="kpi-value" data-target="4">0</div>
+              <div class="kpi-label">GitHub Projects</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value" data-target="12" data-suffix="+">0</div>
+              <div class="kpi-label">Core Tools &amp; APIs</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value" data-text="BCA">BCA</div>
+              <div class="kpi-label">Data Science</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value" data-target="100" data-suffix="%">0</div>
+              <div class="kpi-label">End-to-End Pipelines</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Telemetry Card -->
+        <div class="hero-visual reveal">
+          <div class="telemetry-card">
+            <div class="telemetry-header">
+              <div class="window-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="telemetry-title">janakiraman-arch // portfolio_telemetry.py</span>
+              <span class="badge-live">LIVE</span>
+            </div>
+            <div class="telemetry-body">
+              <canvas id="heroChart" width="460" height="210"></canvas>
+              <div class="telemetry-metrics">
+                <div class="t-metric">
+                  <span class="t-label">PRIMARY STACK</span>
+                  <span class="t-val">Python &bull; SQL &bull; JS</span>
+                </div>
+                <div class="t-metric">
+                  <span class="t-label">FOCUS</span>
+                  <span class="t-val">EDA &bull; KPIs &bull; BI</span>
+                </div>
+                <div class="t-metric">
+                  <span class="t-label">CLOUD</span>
+                  <span class="t-val">Render &bull; Docker</span>
+                </div>
+              </div>
+              <div class="code-snippet">
+                <code><span class="c-kw">SELECT</span> project, pipeline, impact <span class="c-kw">FROM</span> github_repos <span class="c-kw">WHERE</span> owner = <span class="c-str">'M.JANAKIRAMAN'</span>;</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About">
+        <span>Scroll to Explore</span>
+        <div class="mouse-icon"><div class="wheel"></div></div>
+      </a>
+    </section>
+
+    <!-- ABOUT & EDUCATION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 // PROFILE &amp; EDUCATION</span>
+          <h2 class="section-title">Bridging <span class="gradient-text">Data Science</span> &amp; Real-World Analytics</h2>
+          <p class="section-subtitle">
+            Combining academic foundations in BCA Data Science with hands-on engineering of real-time analytics pipelines, SQLite data stores, and cloud-deployed dashboards.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-card reveal">
+            <div class="card-icon">📊</div>
+            <h3>Data Analyst Mindset</h3>
+            <p>
+              I focus on the complete data lifecycle: ingesting structured and unstructured data (REST market feeds, biometric frames, GPS coordinates), cleaning and storing records in relational databases like <strong>SQLite</strong>, computing quantitative metrics (<strong>RSI, Moving Averages, Daily Attendance KPIs</strong>), and presenting insights through responsive dashboards.
+            </p>
+            <ul class="feature-list">
+              <li>End-to-end ETL &amp; API data ingestion (CoinGecko, Yahoo Finance v8)</li>
+              <li>Relational schema design &amp; real-time KPI aggregation</li>
+              <li>Geospatial coordinate logging &amp; interactive map visualization</li>
+            </ul>
+          </div>
+
+          <div class="glass-card edu-card reveal">
+            <div class="card-icon">🎓</div>
+            <div class="edu-badge">DEGREE</div>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p class="edu-major">Specialization: Data Science</p>
+            <p class="edu-desc">
+              Strong grounding in statistical analysis, database management systems, Python programming, data structures, and applied machine learning &amp; computer vision.
+            </p>
+            <div class="course-tags">
+              <span>Statistics &amp; Probability</span>
+              <span>DBMS &amp; SQL</span>
+              <span>Python for Data Science</span>
+              <span>Data Visualization</span>
+              <span>Computer Vision Basics</span>
+              <span>Web &amp; Cloud Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS MATRIX -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 // TECHNICAL ARSENAL</span>
+          <h2 class="section-title">Data Analyst <span class="gradient-text">Skills &amp; Stack</span></h2>
+          <p class="section-subtitle">
+            Tools and technologies applied across my BCA Data Science coursework and GitHub repositories.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" id="skillFilters">
+          <button class="filter-btn active" data-filter="all" type="button">All Skills</button>
+          <button class="filter-btn" data-filter="analytics" type="button">Analytics &amp; BI</button>
+          <button class="filter-btn" data-filter="programming" type="button">Python, SQL &amp; JS</button>
+          <button class="filter-btn" data-filter="viz" type="button">Dashboards &amp; Geo</button>
+          <button class="filter-btn" data-filter="cloud" type="button">Cloud &amp; Deployment</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Analytics & BI -->
+          <div class="skill-card reveal" data-category="analytics">
+            <div class="skill-top">
+              <span class="skill-name">Exploratory Data Analysis (EDA)</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+            <p class="skill-note">Data cleaning, trend discovery, anomaly checks, and KPI formulation.</p>
+          </div>
+
+          <div class="skill-card reveal" data-category="analytics">
+            <div class="skill-top">
+              <span class="skill-name">Quantitative &amp; Time-Series Indicators</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+            <p class="skill-note">RSI, Moving Averages, and automated signal generation in Python.</p>
+          </div>
+
+          <!-- Programming & Databases -->
+          <div class="skill-card reveal" data-category="programming">
+            <div class="skill-top">
+              <span class="skill-name">Python (FastAPI, Flask, OpenCV)</span>
+              <span class="skill-pct">92%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+            <p class="skill-note">Backend data engines, REST APIs, and computer-vision pipelines.</p>
+          </div>
+
+          <div class="skill-card reveal" data-category="programming">
+            <div class="skill-top">
+              <span class="skill-name">SQL &amp; SQLite Databases</span>
+              <span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+            <p class="skill-note">Schema design, attendance event logging, and real-time KPI queries.</p>
+          </div>
+
+          <div class="skill-card reveal" data-category="programming">
+            <div class="skill-top">
+              <span class="skill-name">JavaScript (ES6+, Node.js, Express)</span>
+              <span class="skill-pct">84%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="84"></div></div>
+            <p class="skill-note">Interactive frontends, event telemetry, and Express API services.</p>
+          </div>
+
+          <!-- Visualization & Geo -->
+          <div class="skill-card reveal" data-category="viz">
+            <div class="skill-top">
+              <span class="skill-name">Interactive BI &amp; PWA Dashboards</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+            <p class="skill-note">Multi-view analytics UIs, live market graphs, and glassmorphism UX.</p>
+          </div>
+
+          <div class="skill-card reveal" data-category="viz">
+            <div class="skill-top">
+              <span class="skill-name">Geospatial Mapping (Leaflet / GPS)</span>
+              <span class="skill-pct">82%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+            <p class="skill-note">Live latitude/longitude capture, check-in tracking, and map pins.</p>
+          </div>
+
+          <!-- Cloud & Deployment -->
+          <div class="skill-card reveal" data-category="cloud">
+            <div class="skill-top">
+              <span class="skill-name">Render, Docker &amp; Cloud PaaS</span>
+              <span class="skill-pct">86%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" data-width="86"></div></div>
+            <p class="skill-note">render.yaml blueprints, Dockerfiles, Nginx, Fly.io, and Railway.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ANALYTICS LAB -->
+    <section id="analytics-lab" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 // INTERACTIVE ANALYTICS LAB</span>
+          <h2 class="section-title">Live <span class="gradient-text">Data &amp; Signal</span> Simulation</h2>
+          <p class="section-subtitle">
+            Inspired by my <code>ai-trade-analysis</code> &amp; <code>attendance-app-render</code> pipelines — toggle datasets to inspect real-time Moving Average &amp; KPI curves.
+          </p>
+        </div>
+
+        <div class="glass-card lab-panel reveal">
+          <div class="lab-controls">
+            <div class="lab-tabs" id="labTabs">
+              <button class="lab-tab active" data-mode="rsi" type="button">Market Signal (RSI &amp; MA)</button>
+              <button class="lab-tab" data-mode="attendance" type="button">Daily Attendance KPIs</button>
+              <button class="lab-tab" data-mode="stack" type="button">GitHub Tech Distribution</button>
+            </div>
+            <div class="lab-stat-badge" id="labStatBadge">
+              Signal: <strong>BULLISH CROSSOVER</strong>
+            </div>
+          </div>
+
+          <div class="lab-canvas-wrap">
+            <canvas id="labCanvas" width="900" height="300"></canvas>
+          </div>
+
+          <div class="lab-footer" id="labCaption">
+            Simulating price series vs. 7-period Moving Average &amp; RSI momentum thresholds (30/70) from FastAPI <code>analysis_engine.py</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB PROJECTS SHOWCASE -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 // GITHUB REPOSITORIES (4/4)</span>
+          <h2 class="section-title">Every Project on <span class="gradient-text">GitHub</span>, Explained</h2>
+          <p class="section-subtitle">
+            All 4 public repositories from <a href="https://github.com/janakiraman-arch" target="_blank" rel="noopener noreferrer" class="inline-link">@janakiraman-arch</a> — click <strong>Explain Full Architecture</strong> on any project for a complete Data Analyst &amp; engineering breakdown.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" id="projectFilters">
+          <button class="filter-btn active" data-filter="all" type="button">All Projects (4)</button>
+          <button class="filter-btn" data-filter="finance" type="button">Financial &amp; AI Analytics</button>
+          <button class="filter-btn" data-filter="vision" type="button">Vision &amp; KPI Dashboards</button>
+          <button class="filter-btn" data-filter="geo" type="button">Geospatial &amp; Alerts</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1: ai-trade-analysis -->
+          <article class="project-card reveal" data-category="finance" data-project="ai-trade-analysis">
+            <div class="project-top">
+              <span class="project-num">01</span>
+              <span class="project-badge badge-cyan">Quantitative Analytics</span>
+            </div>
+            <h3 class="project-title">Apex AI Trade Analysis</h3>
+            <p class="project-repo"><code>janakiraman-arch/ai-trade-analysis</code></p>
+            <p class="project-summary">
+              Full-stack real-time crypto (<code>BTC/USDT</code>, <code>ETH/USDT</code>) and equity market analytics platform. Built with <strong>FastAPI</strong> (<code>analysis_engine.py</code>) to ingest live market feeds from <strong>CoinGecko</strong> &amp; <strong>Yahoo Finance v8</strong>, compute <strong>RSI</strong> and <strong>Moving Averages</strong>, and generate automated trade signals on a Neon Glassmorphism PWA dashboard.
+            </p>
+            <div class="project-highlights">
+              <div><strong>Data Pipeline:</strong> Live REST API ingestion (no API key) + <code>no-store</code> cache control</div>
+              <div><strong>Analytics:</strong> RSI &amp; Moving Average indicator engine + multi-view Signals UI</div>
+            </div>
+            <div class="tech-tags">
+              <span>Python</span><span>FastAPI</span><span>CoinGecko API</span><span>Yahoo Finance</span><span>RSI / MA</span><span>Docker</span><span>Render</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn btn-primary btn-sm explain-btn" data-project="ai-trade-analysis" type="button">
+                Explain Full Architecture
+              </button>
+              <a href="https://github.com/janakiraman-arch/ai-trade-analysis" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                View on GitHub &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: attendance-app-render -->
+          <article class="project-card reveal" data-category="vision" data-project="attendance-app-render">
+            <div class="project-top">
+              <span class="project-num">02</span>
+              <span class="project-badge badge-emerald">BI Dashboard &amp; CV</span>
+            </div>
+            <h3 class="project-title">Smart Attendance System (Cloud &amp; PWA)</h3>
+            <p class="project-repo"><code>janakiraman-arch/attendance-app-render</code></p>
+            <p class="project-summary">
+              Cloud-ready, Progressive Web App (PWA) evolution of the AI Smart Attendance System. Combines <strong>OpenCV</strong> &amp; <strong>dlib</strong> face recognition with automatic <strong>geolocation logging</strong> and a real-time <strong>SQLite KPI Dashboard</strong> tracking total enrollments and daily check-in counts, complete with Web Speech TTS voice feedback.
+            </p>
+            <div class="project-highlights">
+              <div><strong>Data Pipeline:</strong> Biometric frame capture + Lat/Long telemetry &rarr; SQLite (<code>attendance.db</code>)</div>
+              <div><strong>Deployment:</strong> Multi-cloud ready (Render, Docker, Fly.io, Koyeb, Railway)</div>
+            </div>
+            <div class="tech-tags">
+              <span>Python</span><span>Flask</span><span>SQLite</span><span>OpenCV</span><span>PWA</span><span>Geolocation</span><span>Render</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn btn-primary btn-sm explain-btn" data-project="attendance-app-render" type="button">
+                Explain Full Architecture
+              </button>
+              <a href="https://github.com/janakiraman-arch/attendance-app-render" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                View on GitHub &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3: guardangel-safety-app -->
+          <article class="project-card reveal" data-category="geo" data-project="guardangel-safety-app">
+            <div class="project-top">
+              <span class="project-num">03</span>
+              <span class="project-badge badge-violet">Geospatial &amp; Alerts</span>
+            </div>
+            <h3 class="project-title">GUARDANGEL Safety &amp; SOS System</h3>
+            <p class="project-repo"><code>janakiraman-arch/guardangel-safety-app</code></p>
+            <p class="project-summary">
+              Full-stack Women Safety &amp; Emergency SOS web application built with <strong>Node.js / Express</strong> (<code>server.js</code>) and vanilla JS (<code>app.js</code>). Captures live GPS coordinates, plots them on an interactive <strong>Leaflet</strong> map, dispatches automated SOS email alerts via <code>POST /api/send-sos</code> (Nodemailer/SMTP), and logs delivery telemetry.
+            </p>
+            <div class="project-highlights">
+              <div><strong>Data Pipeline:</strong> GPS coordinates + timestamps + SMTP delivery status logging</div>
+              <div><strong>Interactive UX:</strong> Leaflet live map, Web Audio API siren synthesis &amp; voice recorder</div>
+            </div>
+            <div class="tech-tags">
+              <span>JavaScript</span><span>Node.js</span><span>Express</span><span>Leaflet</span><span>Nodemailer</span><span>Web Audio</span><span>Render</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn btn-primary btn-sm explain-btn" data-project="guardangel-safety-app" type="button">
+                Explain Full Architecture
+              </button>
+              <a href="https://github.com/janakiraman-arch/guardangel-safety-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                View on GitHub &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 4: smart-attendence -->
+          <article class="project-card reveal" data-category="vision" data-project="smart-attendence">
+            <div class="project-top">
+              <span class="project-num">04</span>
+              <span class="project-badge badge-amber">Core Prototype &amp; Desktop</span>
+            </div>
+            <h3 class="project-title">Smart Attendance System (Core &amp; Desktop)</h3>
+            <p class="project-repo"><code>janakiraman-arch/smart-attendence</code></p>
+            <p class="project-summary">
+              The foundational Python, Flask, and SQLite prototype of the Smart Attendance System prior to cloud/PWA containerization. Features local <code>attendance.db</code> persistence, <code>detectors.py</code> face recognition, <code>location_utils.py</code> geo-tagging, and a native macOS desktop wrapper (<code>desktop_app.py</code> via <code>pywebview</code>).
+            </p>
+            <div class="project-highlights">
+              <div><strong>Data Pipeline:</strong> Local SQLite (<code>attendance.db</code>) schema + Flask analytics endpoints</div>
+              <div><strong>Architecture:</strong> Modular Python core (<code>main.py</code>, <code>detectors.py</code>, <code>config.py</code>)</div>
+            </div>
+            <div class="tech-tags">
+              <span>Python</span><span>Flask</span><span>SQLite</span><span>face_recognition</span><span>pywebview</span><span>Nginx</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn btn-primary btn-sm explain-btn" data-project="smart-attendence" type="button">
+                Explain Full Architecture
+              </button>
+              <a href="https://github.com/janakiraman-arch/smart-attendence" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                View on GitHub &nearr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & RENDER DEPLOYMENT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="glass-card contact-box reveal">
+          <div class="contact-left">
+            <span class="section-eyebrow">05 // CONNECT</span>
+            <h2 class="section-title">Let's Turn Data Into <span class="gradient-text">Decisions</span></h2>
+            <p>
+              I'm <strong>M.JANAKIRAMAN</strong> (BCA Data Science), actively seeking Data Analyst internships and entry-level opportunities where I can apply Python, SQL, KPI dashboarding, and analytical problem-solving.
+            </p>
+            <div class="contact-links">
+              <a href="https://github.com/janakiraman-arch" target="_blank" rel="noopener noreferrer" class="contact-chip">
+                <span>GitHub:</span> <strong>github.com/janakiraman-arch</strong>
+              </a>
+              <button class="contact-chip" id="copyGithubBtn" type="button">
+                <span>Copy Profile URL</span>
+              </button>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <label for="cName">Your Name</label>
+              <input id="cName" type="text" placeholder="Recruiter / Hiring Manager" required />
+            </div>
+            <div class="form-row">
+              <label for="cEmail">Email</label>
+              <input id="cEmail" type="email" placeholder="name@company.com" required />
+            </div>
+            <div class="form-row">
+              <label for="cMsg">Message</label>
+              <textarea id="cMsg" rows="3" placeholder="Let's discuss a Data Analyst role or project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 <strong>M.JANAKIRAMAN</strong> &mdash; Data Analyst Portfolio (BCA Data Science). Ready for Render Static Deployment.</p>
+      <a href="#hero" class="back-top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- PROJECT DEEP-DIVE MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeProjectModal" aria-label="Close modal" type="button">&times;</button>
+      <div id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE RESUME MODAL -->
+  <div class="modal-backdrop" id="resumeModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card resume-modal-card">
+      <div class="resume-toolbar no-print">
+        <span>ATS-Friendly Resume Preview</span>
+        <div class="resume-toolbar-actions">
+          <button class="btn btn-primary btn-sm" id="printResumeBtn" type="button">Print / Save PDF</button>
+          <button class="modal-close-inline" id="closeResumeModal" type="button">&times;</button>
+        </div>
+      </div>
+
+      <div class="resume-sheet" id="resumeSheet">
+        <header class="resume-header">
+          <h1>M.JANAKIRAMAN</h1>
+          <p class="resume-role">Data Analyst &bull; BCA Data Science</p>
+          <p class="resume-links">
+            GitHub: github.com/janakiraman-arch &bull; Portfolio: Deployed on Render
+          </p>
+        </header>
+
+        <section class="resume-section">
+          <h2>Career Objective</h2>
+          <p>
+            BCA Data Science undergraduate with hands-on experience building end-to-end data pipelines, SQLite analytics databases, quantitative financial indicator engines (RSI &amp; Moving Averages), and interactive KPI dashboards. Seeking a Data Analyst role to transform raw operational and market data into clear, actionable business insights.
+          </p>
+        </section>
+
+        <section class="resume-section">
+          <h2>Education</h2>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <strong>Bachelor of Computer Applications (BCA) — Data Science</strong>
+              <span>Undergraduate</span>
+            </div>
+            <p>Relevant Coursework: Statistics &amp; Probability, Database Management Systems (SQL), Python for Data Science, Data Visualization, Machine Learning &amp; Computer Vision Foundations.</p>
+          </div>
+        </section>
+
+        <section class="resume-section">
+          <h2>Technical Skills</h2>
+          <ul class="resume-skills-list">
+            <li><strong>Data Analytics &amp; BI:</strong> Exploratory Data Analysis (EDA), KPI Design, Time-Series Technical Indicators (RSI, Moving Averages), Geospatial Telemetry</li>
+            <li><strong>Programming &amp; Databases:</strong> Python (FastAPI, Flask, OpenCV), SQL &amp; SQLite, JavaScript (ES6+, Node.js, Express), HTML5, CSS3</li>
+            <li><strong>Visualization &amp; Tools:</strong> Interactive Web Dashboards, Leaflet Maps, PWA Architecture, Git/GitHub, Docker, Render</li>
+          </ul>
+        </section>
+
+        <section class="resume-section">
+          <h2>Key GitHub Projects (github.com/janakiraman-arch)</h2>
+          <div class="resume-item">
+            <strong>1. Apex AI Trade Analysis (<code>ai-trade-analysis</code>)</strong>
+            <p>Built a FastAPI quantitative analytics engine ingesting live crypto &amp; equity data from CoinGecko and Yahoo Finance v8 APIs. Implemented RSI and Moving Average calculations to generate automated trading signals visualized in a real-time PWA dashboard.</p>
+          </div>
+          <div class="resume-item">
+            <strong>2. Smart Attendance System — Cloud &amp; PWA (<code>attendance-app-render</code>)</strong>
+            <p>Engineered an automated biometric attendance &amp; KPI analytics platform using Python, Flask, OpenCV, dlib, and SQLite. Logs geolocation coordinates on every check-in and surfaces real-time enrollment and daily attendance metrics across web, PWA, and cloud deployments (Render, Docker).</p>
+          </div>
+          <div class="resume-item">
+            <strong>3. GUARDANGEL Safety &amp; SOS System (<code>guardangel-safety-app</code>)</strong>
+            <p>Developed a Node.js/Express emergency alerting application with live GPS coordinate capture, interactive Leaflet mapping, Web Audio siren synthesis, and automated SMTP email alert dispatch with delivery logging.</p>
+          </div>
+          <div class="resume-item">
+            <strong>4. Smart Attendance System — Core &amp; Desktop Prototype (<code>smart-attendence</code>)</strong>
+            <p>Created the foundational Flask + SQLite (<code>attendance.db</code>) attendance analytics prototype with modular computer-vision detectors and a native macOS desktop wrapper via <code>pywebview</code>.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
