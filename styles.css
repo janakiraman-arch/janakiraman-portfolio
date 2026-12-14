@@ -558,6 +558,46 @@ code {
   gap: 24px;
 }
 
+.about-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* Certifications Grid */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.cert-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glow);
+}
+
+.cert-issuer {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--cyan);
+  margin-bottom: 6px;
+}
+
+.cert-card h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
 .card-icon {
   font-size: 1.8rem;
   margin-bottom: 12px;
@@ -1185,7 +1225,7 @@ code {
 
 /* Responsive */
 @media (max-width: 960px) {
-  .hero-grid, .about-grid, .projects-grid, .contact-box {
+  .hero-grid, .about-grid, .about-grid-3, .projects-grid, .contact-box {
     grid-template-columns: 1fr;
   }
   .kpi-strip {

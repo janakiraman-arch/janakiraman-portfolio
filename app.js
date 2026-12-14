@@ -69,6 +69,22 @@ const PROJECT_DETAILS = {
     analystValue:
       'Demonstrates iterative engineering—building a clean local SQLite + Flask analytics core first, then scaling it into the cloud-native PWA in attendance-app-render.',
     files: 'attendance_app.py, main.py, desktop_app.py, detectors.py, location_utils.py, attendance.db, documentation.md'
+  },
+  'nexus-assistant': {
+    title: 'Nexus – AI Personal Assistant',
+    repo: 'Resume Featured Project (2026)',
+    url: 'https://github.com/janakiraman-arch',
+    category: 'AI Voice Interaction & Latency Telemetry',
+    overview:
+      'A full-stack AI personal assistant with real-time voice interaction and open-source LLM integration using Ollama and Flask.',
+    pipeline: [
+      'Integrates open-source LLMs via Ollama with a Python/Flask backend and real-time Voice API interaction.',
+      'Implements live session tracking (time, date, response latency) to monitor and benchmark assistant performance.',
+      'Adds local device-control capabilities for context-aware task execution beyond standard chatbot functionality.'
+    ],
+    analystValue:
+      'Demonstrates operational telemetry logging (session timestamps and response latency tracking) alongside applied AI engineering.',
+    files: 'Python, Flask, Ollama, Voice API'
   }
 };
 
