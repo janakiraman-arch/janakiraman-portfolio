@@ -1431,3 +1431,134 @@ code {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Immersive polish: slow ambient light, clear entrances, and tactile project cards. */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 2%;
+  right: -13%;
+  width: min(68vw, 820px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.11), rgba(59, 130, 246, 0.055) 36%, rgba(139, 92, 246, 0.035) 55%, transparent 72%);
+  filter: blur(10px);
+  animation: hero-aura 18s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 12% 0 auto;
+  height: min(42vw, 500px);
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent), linear-gradient(to bottom, #000, transparent 90%);
+  mask-composite: intersect;
+}
+
+.scroll-progress {
+  background-size: 180% 100%;
+  animation: progress-shimmer 7s linear infinite;
+}
+
+.hero-content.reveal,
+.hero-visual.reveal { transition-duration: 0.95s; }
+.hero-visual.reveal { transition-delay: 0.12s; }
+
+.reveal {
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.skills-grid > .skill-card:nth-child(2), .projects-grid > .project-card:nth-child(2) { --reveal-delay: 70ms; }
+.skills-grid > .skill-card:nth-child(3), .projects-grid > .project-card:nth-child(3) { --reveal-delay: 140ms; }
+.skills-grid > .skill-card:nth-child(4), .projects-grid > .project-card:nth-child(4) { --reveal-delay: 210ms; }
+.skills-grid > .skill-card:nth-child(5), .projects-grid > .project-card:nth-child(5) { --reveal-delay: 280ms; }
+.skills-grid > .skill-card:nth-child(6) { --reveal-delay: 350ms; }
+.skills-grid > .skill-card:nth-child(7) { --reveal-delay: 420ms; }
+.skills-grid > .skill-card:nth-child(8) { --reveal-delay: 490ms; }
+
+.telemetry-card {
+  transform-origin: center;
+  transition: box-shadow 0.45s ease, border-color 0.45s ease;
+}
+
+.telemetry-header .badge-live {
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.28);
+  animation: live-ring 3s ease-out infinite;
+}
+
+.project-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 28%, rgba(0, 240, 255, 0.075) 46%, rgba(139, 92, 246, 0.09) 52%, transparent 72%);
+  transform: translateX(-105%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover::before,
+.project-card:focus-within::before { transform: translateX(105%); }
+
+.project-card:hover {
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.42), 0 0 34px rgba(0, 240, 255, 0.09);
+}
+
+.section-header h2 { text-wrap: balance; }
+.section-header p { max-width: 68ch; }
+
+@keyframes hero-aura {
+  from { transform: translate3d(0, 0, 0) scale(0.94); opacity: 0.72; }
+  to { transform: translate3d(-2.5%, 2%, 0) scale(1.04); opacity: 1; }
+}
+
+@keyframes progress-shimmer {
+  to { background-position: -180% 0; }
+}
+
+@keyframes live-ring {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.25); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+}
+
+@media (max-width: 768px) {
+  .hero::before { right: -28%; top: 0; width: 100vw; }
+  .hero::after { inset: 5% 0 auto; height: 56vw; opacity: 0.12; }
+  .reveal { will-change: auto; }
+  .skills-grid > .skill-card, .projects-grid > .project-card { transition-delay: 0ms; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .telemetry-card:hover {
+    animation-play-state: paused;
+    border-color: rgba(0, 240, 255, 0.36);
+    box-shadow: 0 30px 72px rgba(0, 0, 0, 0.58), 0 0 50px rgba(0, 240, 255, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .scroll-progress, .telemetry-header .badge-live { animation: none !important; }
+  .reveal { will-change: auto; transition-delay: 0ms !important; }
+  .project-card::before { display: none; }
+}

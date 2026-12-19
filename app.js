@@ -89,6 +89,8 @@ const PROJECT_DETAILS = {
 };
 
 // 1. Scroll Progress & Cursor Glow
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const motionCanRun = () => !reducedMotion.matches && document.visibilityState === 'visible';
 const scrollProgress = document.getElementById('scrollProgress');
 const cursorGlow = document.getElementById('cursorGlow');
 
@@ -149,6 +151,10 @@ let deleting = false;
 
 function tickRole() {
   if (!roleTyped) return;
+  if (reducedMotion.matches) {
+    roleTyped.textContent = roles[0];
+    return;
+  }
   const current = roles[roleIdx];
   if (!deleting) {
     charIdx++;
@@ -171,7 +177,11 @@ function tickRole() {
     setTimeout(tickRole, 35);
   }
 }
-tickRole();
+if (reducedMotion.matches && roleTyped) {
+  roleTyped.textContent = roles[0];
+} else {
+  tickRole();
+}
 
 // 4. IntersectionObserver for Reveal, Counters, and Skill Bars
 const revealObserver = new IntersectionObserver(
@@ -276,11 +286,14 @@ function drawBg() {
       }
     }
   }
-  requestAnimationFrame(drawBg);
+  if (motionCanRun()) requestAnimationFrame(drawBg);
 }
 
 resizeBg();
-window.addEventListener('resize', resizeBg);
+window.addEventListener('resize', () => {
+  resizeBg();
+  if (!motionCanRun()) drawBg();
+});
 drawBg();
 
 // 6. Hero Live Telemetry Streaming Chart
@@ -331,10 +344,26 @@ function drawHeroChart() {
   heroCtx.stroke();
   heroCtx.setLineDash([]);
 
-  heroPhase += 0.03;
-  requestAnimationFrame(drawHeroChart);
+  if (motionCanRun()) {
+    heroPhase += 0.03;
+    requestAnimationFrame(drawHeroChart);
+  }
 }
 drawHeroChart();
+
+document.addEventListener('visibilitychange', () => {
+  if (motionCanRun()) {
+    drawBg();
+    drawHeroChart();
+  }
+});
+
+reducedMotion.addEventListener?.('change', (event) => {
+  if (event.matches && roleTyped) roleTyped.textContent = roles[0];
+  else tickRole();
+  drawBg();
+  drawHeroChart();
+});
 
 // 7. Interactive Analytics Lab Chart
 const labCanvas = document.getElementById('labCanvas');
