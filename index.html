@@ -3,20 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080b12" />
-  <title>M.JANAKIRAMAN | Entry-Level Data Analyst &amp; BCA Data Science Portfolio</title>
-  <meta name="description" content="Immersive Data Analyst portfolio of M.JANAKIRAMAN (BCA Data Science, VISTAS Chennai). Python, SQL, Power BI, Machine Learning, and full-stack GitHub projects." />
+  <title>M.JANAKIRAMAN | Data Analyst &amp; BCA Data Science Portfolio</title>
+  <meta name="description" content="Immersive animated Data Analyst portfolio of M.JANAKIRAMAN (BCA Data Science, VISTAS Chennai). Python, SQL, Power BI, Machine Learning, and full-stack GitHub projects." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="cyberpunk-theme.css" />
 </head>
 <body>
+  <!-- Cinematic Boot Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-ring"></div>
+      <div class="preloader-text">M.JANAKIRAMAN // <span>ANALYTICS_OS</span></div>
+      <div class="preloader-bar"><div class="preloader-fill"></div></div>
+    </div>
+  </div>
+
   <!-- Top Scroll Telemetry Progress -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- Interactive Data Constellation Canvas Background -->
+  <!-- Ambient Aurora Orbs & Interactive 3D Data Constellation Canvas -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="cyber-grid" aria-hidden="true"></div>
   <canvas id="bgCanvas" aria-hidden="true"></canvas>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
@@ -30,22 +43,22 @@
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#about">About &amp; Training</a>
+        <a href="#timeline">Journey</a>
         <a href="#skills">Skills</a>
         <a href="#analytics-lab">Analytics Lab</a>
         <a href="#projects">Projects</a>
-        <a href="#certifications">Certifications</a>
+        <a href="#certifications">Credentials</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="btn btn-outline btn-sm" id="openResumeBtn" type="button">
+        <button class="btn btn-outline btn-sm magnetic" id="openResumeBtn" type="button">
           <span>Resume</span>
         </button>
-        <a href="https://github.com/janakiraman-arch" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+        <a href="https://github.com/janakiraman-arch" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm magnetic">
           GitHub
         </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-controls="navLinks" aria-expanded="false" type="button">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" type="button">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -56,66 +69,70 @@
     <!-- HERO SECTION -->
     <section id="hero" class="hero section">
       <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <div class="status-pill">
+        <div class="hero-content">
+          <div class="status-pill hero-anim" style="--delay: 0.05s">
             <span class="pulse-dot"></span>
             <span>Chennai, India &bull; BCA Data Science (CGPA 7.64/10)</span>
           </div>
 
-          <h1 class="hero-title">
-            Hi, I'm <span class="gradient-text">M.JANAKIRAMAN</span>
+          <h1 class="hero-title hero-anim" style="--delay: 0.15s">
+            Turning Raw Data Into
+            <span class="gradient-text shimmer-text">Living Insights</span>
           </h1>
 
-          <div class="role-rotator">
-            <span class="role-prefix">&gt;_</span>
-            <span class="role-typed" id="roleTyped">Entry-Level Data Analyst</span>
-            <span class="cursor-blink">|</span>
+          <div class="hero-identity hero-anim" style="--delay: 0.25s">
+            <span class="id-badge">M.JANAKIRAMAN</span>
+            <span class="role-rotator">
+              <span class="role-prefix">&gt;_</span>
+              <span class="role-typed" id="roleTyped">Entry-Level Data Analyst</span>
+              <span class="cursor-blink">|</span>
+            </span>
           </div>
 
-          <p class="hero-desc">
-            Entry-level Data Analyst with a <strong>BCA in Data Science</strong> (VISTAS, Chennai) and Data Analytics training at <strong>Besant Technologies</strong>. Hands-on with <strong>Python, SQL, Power BI, and Machine Learning</strong>, building data-driven Flask/FastAPI applications and computer-vision systems.
+          <p class="hero-desc hero-anim" style="--delay: 0.35s">
+            Entry-level Data Analyst with a <strong>BCA in Data Science</strong> (VISTAS, Chennai) and Data Analytics training at <strong>Besant Technologies</strong>. Hands-on with <strong>Python, SQL, Power BI, and Machine Learning</strong>, building real-time analytics pipelines and computer-vision systems.
           </p>
 
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
-              Explore All Projects
+          <div class="hero-cta hero-anim" style="--delay: 0.45s">
+            <a href="#projects" class="btn btn-primary magnetic">
+              Explore All 5 Projects
               <span aria-hidden="true">&rarr;</span>
             </a>
-            <button class="btn btn-glass" id="heroResumeBtn" type="button">
+            <button class="btn btn-glass magnetic" id="heroResumeBtn" type="button">
               View &amp; Print Resume
             </button>
           </div>
 
           <!-- KPI Strip -->
-          <div class="kpi-strip">
-            <div class="kpi-card">
+          <div class="kpi-strip hero-anim" style="--delay: 0.55s">
+            <div class="kpi-card tilt-card">
               <div class="kpi-value" data-target="5">0</div>
               <div class="kpi-label">Featured Projects</div>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-card tilt-card">
               <div class="kpi-value" data-text="7.64">7.64</div>
               <div class="kpi-label">BCA CGPA / 10</div>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-card tilt-card">
               <div class="kpi-value" data-target="7">0</div>
               <div class="kpi-label">Certifications</div>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-card tilt-card">
               <div class="kpi-value" data-text="BI">BI</div>
               <div class="kpi-label">Python &bull; SQL &bull; Power BI</div>
             </div>
           </div>
         </div>
 
-        <!-- Hero Interactive Telemetry Card -->
-        <div class="hero-visual reveal">
-          <div class="telemetry-card">
+        <!-- Hero Interactive Command Center -->
+        <div class="hero-visual hero-anim" style="--delay: 0.3s">
+          <div class="telemetry-card tilt-card">
             <div class="telemetry-header">
               <div class="window-dots">
                 <span></span><span></span><span></span>
               </div>
-              <span class="telemetry-title">janakiraman-arch // analytics_profile.py</span>
-              <span class="badge-live">LIVE</span>
+              <span class="telemetry-title">janakiraman-arch // live_telemetry.py</span>
+              <span class="badge-live">STREAMING</span>
             </div>
             <div class="telemetry-body">
               <canvas id="heroChart" width="460" height="210"></canvas>
@@ -129,8 +146,8 @@
                   <span class="t-val">Scikit-learn &bull; OpenCV</span>
                 </div>
                 <div class="t-metric">
-                  <span class="t-label">LOCATION</span>
-                  <span class="t-val">Chennai, India</span>
+                  <span class="t-label">CLOUD</span>
+                  <span class="t-val">Render &bull; Docker</span>
                 </div>
               </div>
               <div class="code-snippet">
@@ -141,66 +158,71 @@
         </div>
       </div>
 
-      <a href="#about" class="scroll-indicator" aria-label="Scroll to About">
+      <a href="#marquee" class="scroll-indicator" aria-label="Scroll to Explore">
         <span>Scroll to Explore</span>
         <div class="mouse-icon"><div class="wheel"></div></div>
       </a>
     </section>
 
-    <!-- ABOUT, TRAINING & EDUCATION -->
-    <section id="about" class="section">
+    <!-- INFINITE TECH MARQUEE -->
+    <section id="marquee" class="marquee-section" aria-label="Core Technologies">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Python</span><span>SQL &amp; MySQL</span><span>Power BI</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Explainable AI (SHAP)</span><span>OpenCV</span><span>FastAPI</span><span>Flask</span><span>SQLite</span><span>Matplotlib</span><span>Seaborn</span><span>Docker</span><span>Render</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Python</span><span>SQL &amp; MySQL</span><span>Power BI</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Explainable AI (SHAP)</span><span>OpenCV</span><span>FastAPI</span><span>Flask</span><span>SQLite</span><span>Matplotlib</span><span>Seaborn</span><span>Docker</span><span>Render</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIMATED JOURNEY TIMELINE (TRAINING & EDUCATION) -->
+    <section id="timeline" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">01 // PROFILE, TRAINING &amp; EDUCATION</span>
-          <h2 class="section-title">Turning Raw Data Into <span class="gradient-text">Actionable Insights</span></h2>
+          <span class="section-eyebrow">01 // ANALYTICS JOURNEY</span>
+          <h2 class="section-title">Training &amp; <span class="gradient-text">Academic Timeline</span></h2>
           <p class="section-subtitle">
-            Combining my BCA Data Science degree with hands-on Data Analytics training and full-stack GitHub projects.
+            Building a strong foundation in Data Science, SQL, Python, and Business Intelligence.
           </p>
         </div>
 
-        <div class="about-grid-3">
-          <div class="glass-card about-card reveal">
-            <div class="card-icon">📊</div>
-            <div class="edu-badge">TRAINING · 2026</div>
-            <h3>Data Analytics Program</h3>
-            <p class="edu-major">Besant Technologies, Chennai</p>
-            <p>
-              Completed instructor-led Data Analytics training covering data cleaning, exploratory data analysis (EDA), SQL querying, and data visualization.
-            </p>
-            <ul class="feature-list">
-              <li>Applied Python (Pandas, NumPy), SQL, and Power BI to analyze datasets</li>
-              <li>Built dashboards &amp; reports across the full analytics workflow</li>
-            </ul>
-          </div>
+        <div class="timeline-wrap">
+          <div class="timeline-line" id="timelineLine"></div>
 
-          <div class="glass-card edu-card reveal">
-            <div class="card-icon">🎓</div>
-            <div class="edu-badge">2023 – 2026</div>
-            <h3>BCA – Data Science</h3>
-            <p class="edu-major">VELS Institute of Science, Technology &amp; Advanced Studies (VISTAS), Chennai</p>
-            <p class="edu-desc">
-              <strong>CGPA: 7.64 / 10</strong> — Focused on statistical analysis, relational databases (SQL/MySQL/SQLite), Python, machine learning, and computer vision.
-            </p>
-            <div class="course-tags">
-              <span>Pandas &amp; NumPy</span>
-              <span>SQL &amp; MySQL</span>
-              <span>Power BI</span>
-              <span>Scikit-learn &amp; SHAP</span>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="glass-card spotlight-card timeline-card">
+              <span class="edu-badge">2026 · TRAINING</span>
+              <h3>Data Analytics Program</h3>
+              <p class="edu-major">Besant Technologies, Chennai</p>
+              <p>
+                Completed instructor-led Data Analytics training covering data cleaning, exploratory data analysis (EDA), SQL querying, and data visualization. Applied Python (Pandas, NumPy), SQL, and Power BI to analyze datasets and present findings as dashboards and reports.
+              </p>
             </div>
           </div>
 
-          <div class="glass-card edu-card reveal">
-            <div class="card-icon">🏫</div>
-            <div class="edu-badge">2023</div>
-            <h3>Higher Secondary (HSC)</h3>
-            <p class="edu-major">Christian Matriculation and Higher Secondary School, Chennai</p>
-            <p class="edu-desc">
-              <strong>State Board: 71%</strong> — Built strong analytical and quantitative foundations leading into Data Science.
-            </p>
-            <div class="course-tags">
-              <span>Tamil (Native)</span>
-              <span>English (Professional)</span>
-              <span>Hindi (Distinction)</span>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="glass-card spotlight-card timeline-card">
+              <span class="edu-badge">2023 – 2026 · DEGREE</span>
+              <h3>Bachelor of Computer Applications (BCA) – Data Science</h3>
+              <p class="edu-major">VELS Institute of Science, Technology &amp; Advanced Studies (VISTAS), Chennai</p>
+              <p>
+                <strong>CGPA: 7.64 / 10</strong> — Coursework in statistics, relational databases (SQL/MySQL/SQLite), Python for Data Science, machine learning, and computer vision.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="glass-card spotlight-card timeline-card">
+              <span class="edu-badge">2023 · HSC</span>
+              <h3>Higher Secondary Certificate (HSC) – State Board</h3>
+              <p class="edu-major">Christian Matriculation and Higher Secondary School, Chennai</p>
+              <p>
+                <strong>Score: 71%</strong> — Built quantitative and analytical fundamentals leading into Data Science.
+              </p>
             </div>
           </div>
         </div>
@@ -214,7 +236,7 @@
           <span class="section-eyebrow">02 // TECHNICAL ARSENAL</span>
           <h2 class="section-title">Data Analyst <span class="gradient-text">Skills &amp; Stack</span></h2>
           <p class="section-subtitle">
-            Skills spanning Data Analysis, BI Visualization, Machine Learning, Databases, and Cloud Deployment.
+            Filter by domain to explore my analytical, machine learning, programming, and deployment capabilities.
           </p>
         </div>
 
@@ -227,7 +249,7 @@
         </div>
 
         <div class="skills-grid" id="skillsGrid">
-          <div class="skill-card reveal" data-category="analytics">
+          <div class="skill-card spotlight-card tilt-card reveal" data-category="analytics">
             <div class="skill-top">
               <span class="skill-name">Pandas, NumPy, EDA &amp; Data Cleaning</span>
               <span class="skill-pct">92%</span>
@@ -236,7 +258,7 @@
             <p class="skill-note">Data wrangling, exploratory analysis, anomaly detection, and KPI prep.</p>
           </div>
 
-          <div class="skill-card reveal" data-category="analytics">
+          <div class="skill-card spotlight-card tilt-card reveal" data-category="analytics">
             <div class="skill-top">
               <span class="skill-name">Power BI, Matplotlib &amp; Seaborn</span>
               <span class="skill-pct">90%</span>
@@ -245,7 +267,7 @@
             <p class="skill-note">Interactive business dashboards, trend charts, and executive reporting.</p>
           </div>
 
-          <div class="skill-card reveal" data-category="programming">
+          <div class="skill-card spotlight-card tilt-card reveal" data-category="programming">
             <div class="skill-top">
               <span class="skill-name">Python, SQL, Java, C, R</span>
               <span class="skill-pct">91%</span>
@@ -254,7 +276,7 @@
             <p class="skill-note">Multi-language problem solving, Flask/FastAPI backends, and analytics scripts.</p>
           </div>
 
-          <div class="skill-card reveal" data-category="programming">
+          <div class="skill-card spotlight-card tilt-card reveal" data-category="programming">
             <div class="skill-top">
               <span class="skill-name">SQL, MySQL &amp; SQLite</span>
               <span class="skill-pct">89%</span>
@@ -263,7 +285,7 @@
             <p class="skill-note">Relational schema design, querying, aggregations, and live DB persistence.</p>
           </div>
 
-          <div class="skill-card reveal" data-category="ml">
+          <div class="skill-card spotlight-card tilt-card reveal" data-category="ml">
             <div class="skill-top">
               <span class="skill-name">Scikit-learn, Random Forest &amp; Logistic Regression</span>
               <span class="skill-pct">86%</span>
@@ -272,7 +294,7 @@
             <p class="skill-note">Supervised modeling, Neural Networks, and model evaluation.</p>
           </div>
 
-          <div class="skill-card reveal" data-category="ml">
+          <div class="skill-card spotlight-card tilt-card reveal" data-category="ml">
             <div class="skill-top">
               <span class="skill-name">Explainable AI (SHAP) &amp; OpenCV</span>
               <span class="skill-pct">84%</span>
@@ -281,7 +303,7 @@
             <p class="skill-note">Feature-importance interpretability (SHAP) and real-time computer vision.</p>
           </div>
 
-          <div class="skill-card reveal" data-category="tools">
+          <div class="skill-card spotlight-card tilt-card reveal" data-category="tools">
             <div class="skill-top">
               <span class="skill-name">Git, GitHub, Jupyter, Colab, VS Code, Nginx</span>
               <span class="skill-pct">88%</span>
@@ -290,7 +312,7 @@
             <p class="skill-note">Version control, notebook workflows, and production reverse-proxy setup.</p>
           </div>
 
-          <div class="skill-card reveal" data-category="tools">
+          <div class="skill-card spotlight-card tilt-card reveal" data-category="tools">
             <div class="skill-top">
               <span class="skill-name">AI Tools &amp; Cloud (ChatGPT, Copilot, Gemini, Render)</span>
               <span class="skill-pct">90%</span>
@@ -307,13 +329,13 @@
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">03 // INTERACTIVE ANALYTICS LAB</span>
-          <h2 class="section-title">Live <span class="gradient-text">Data &amp; Signal</span> Simulation</h2>
+          <h2 class="section-title">Animated <span class="gradient-text">Data &amp; Signal</span> Lab</h2>
           <p class="section-subtitle">
-            Inspired by my <code>ai-trade-analysis</code> &amp; <code>attendance-app-render</code> pipelines — toggle datasets to inspect real-time Moving Average &amp; KPI curves.
+            Switch datasets to watch animated time-series curves, attendance KPIs, and skill distributions draw in real time.
           </p>
         </div>
 
-        <div class="glass-card lab-panel reveal">
+        <div class="glass-card spotlight-card lab-panel reveal">
           <div class="lab-controls">
             <div class="lab-tabs" id="labTabs">
               <button class="lab-tab active" data-mode="rsi" type="button">Market Signal (RSI &amp; MA)</button>
@@ -343,7 +365,7 @@
           <span class="section-eyebrow">04 // GITHUB &amp; RESUME PROJECTS</span>
           <h2 class="section-title">Every Project, <span class="gradient-text">Explained Clearly</span></h2>
           <p class="section-subtitle">
-            All 4 public repositories from <a href="https://github.com/janakiraman-arch" target="_blank" rel="noopener noreferrer" class="inline-link">@janakiraman-arch</a> plus my resume's <strong>Nexus – AI Personal Assistant</strong> — click <strong>Explain Full Architecture</strong> on any project.
+            All 4 public repositories from <a href="https://github.com/janakiraman-arch" target="_blank" rel="noopener noreferrer" class="inline-link">@janakiraman-arch</a> plus my resume's <strong>Nexus – AI Personal Assistant</strong>.
           </p>
         </div>
 
@@ -356,7 +378,7 @@
 
         <div class="projects-grid" id="projectsGrid">
           <!-- Project 1: ai-trade-analysis -->
-          <article class="project-card reveal" data-category="finance" data-project="ai-trade-analysis">
+          <article class="project-card spotlight-card tilt-card reveal" data-category="finance" data-project="ai-trade-analysis">
             <div class="project-top">
               <span class="project-num">01</span>
               <span class="project-badge badge-cyan">Quantitative Analytics</span>
@@ -384,7 +406,7 @@
           </article>
 
           <!-- Project 2: attendance-app-render -->
-          <article class="project-card reveal" data-category="vision" data-project="attendance-app-render">
+          <article class="project-card spotlight-card tilt-card reveal" data-category="vision" data-project="attendance-app-render">
             <div class="project-top">
               <span class="project-num">02</span>
               <span class="project-badge badge-emerald">BI Dashboard &amp; CV</span>
@@ -412,7 +434,7 @@
           </article>
 
           <!-- Project 3: guardangel-safety-app -->
-          <article class="project-card reveal" data-category="geo" data-project="guardangel-safety-app">
+          <article class="project-card spotlight-card tilt-card reveal" data-category="geo" data-project="guardangel-safety-app">
             <div class="project-top">
               <span class="project-num">03</span>
               <span class="project-badge badge-violet">Geospatial &amp; Alerts</span>
@@ -440,7 +462,7 @@
           </article>
 
           <!-- Project 4: smart-attendence -->
-          <article class="project-card reveal" data-category="vision" data-project="smart-attendence">
+          <article class="project-card spotlight-card tilt-card reveal" data-category="vision" data-project="smart-attendence">
             <div class="project-top">
               <span class="project-num">04</span>
               <span class="project-badge badge-amber">Core Prototype &amp; Desktop</span>
@@ -468,7 +490,7 @@
           </article>
 
           <!-- Project 5: Nexus AI Personal Assistant (Resume) -->
-          <article class="project-card reveal" data-category="finance" data-project="nexus-assistant">
+          <article class="project-card spotlight-card tilt-card reveal" data-category="finance" data-project="nexus-assistant">
             <div class="project-top">
               <span class="project-num">05</span>
               <span class="project-badge badge-cyan">AI &amp; Latency Telemetry</span>
@@ -504,31 +526,31 @@
         </div>
 
         <div class="cert-grid reveal">
-          <div class="cert-card">
+          <div class="cert-card spotlight-card tilt-card">
             <span class="cert-issuer">Microsoft</span>
             <h4>Power BI Workshop</h4>
           </div>
-          <div class="cert-card">
+          <div class="cert-card spotlight-card tilt-card">
             <span class="cert-issuer">Coursera</span>
             <h4>Machine Learning</h4>
           </div>
-          <div class="cert-card">
+          <div class="cert-card spotlight-card tilt-card">
             <span class="cert-issuer">Online Platform</span>
             <h4>Generative AI Fundamentals</h4>
           </div>
-          <div class="cert-card">
+          <div class="cert-card spotlight-card tilt-card">
             <span class="cert-issuer">GeeksforGeeks</span>
             <h4>DSA &amp; CS Fundamentals</h4>
           </div>
-          <div class="cert-card">
+          <div class="cert-card spotlight-card tilt-card">
             <span class="cert-issuer">LeetCode</span>
             <h4>Competitive Programming Practice</h4>
           </div>
-          <div class="cert-card">
+          <div class="cert-card spotlight-card tilt-card">
             <span class="cert-issuer">TN Government Board</span>
             <h4>Typewriting (English)</h4>
           </div>
-          <div class="cert-card">
+          <div class="cert-card spotlight-card tilt-card">
             <span class="cert-issuer">First Class w/ Distinction</span>
             <h4>Hindi Proficiency (Madhyama &amp; Prathmik)</h4>
           </div>
@@ -539,7 +561,7 @@
     <!-- CONTACT -->
     <section id="contact" class="section">
       <div class="container">
-        <div class="glass-card contact-box reveal">
+        <div class="glass-card spotlight-card contact-box reveal">
           <div class="contact-left">
             <span class="section-eyebrow">06 // CONNECT</span>
             <h2 class="section-title">Let's Turn Data Into <span class="gradient-text">Decisions</span></h2>
@@ -581,7 +603,7 @@
               <label for="cMsg">Message</label>
               <textarea id="cMsg" rows="3" placeholder="Let's discuss a Data Analyst role or project..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Send Message</button>
+            <button type="submit" class="btn btn-primary magnetic">Send Message</button>
             <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
           </form>
         </div>

@@ -1,5 +1,5 @@
 // ==========================================================
-// M.JANAKIRAMAN — Data Analyst Portfolio Interactive Engine
+// M.JANAKIRAMAN — Immersive Animated Data Analyst Portfolio
 // ==========================================================
 
 const PROJECT_DETAILS = {
@@ -88,9 +88,13 @@ const PROJECT_DETAILS = {
   }
 };
 
+// 0. Boot Preloader
+const preloader = document.getElementById('preloader');
+if (preloader) {
+  setTimeout(() => preloader.classList.add('done'), 750);
+}
+
 // 1. Scroll Progress & Cursor Glow
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const motionCanRun = () => !reducedMotion.matches && document.visibilityState === 'visible';
 const scrollProgress = document.getElementById('scrollProgress');
 const cursorGlow = document.getElementById('cursorGlow');
 
@@ -98,7 +102,7 @@ window.addEventListener('scroll', () => {
   const scrollTop = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-  scrollProgress.style.width = `${pct}%`;
+  if (scrollProgress) scrollProgress.style.width = `${pct}%`;
 });
 
 window.addEventListener('mousemove', (e) => {
@@ -108,41 +112,57 @@ window.addEventListener('mousemove', (e) => {
   }
 });
 
-// 2. Mobile Menu Toggle
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-if (menuToggle && navLinks) {
-  menuToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-  navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
+// 2. Spotlight & 3D Tilt & Magnetic Buttons (Desktop fine pointer)
+if (window.matchMedia('(pointer: fine)').matches) {
+  document.querySelectorAll('.spotlight-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
     });
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.focus();
-    }
+
+  document.querySelectorAll('.tilt-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
   });
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 880 && navLinks.classList.contains('open')) {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }
+
+  document.querySelectorAll('.magnetic').forEach((btn) => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
   });
 }
 
-// 3. Role Typing Rotator
+// 3. Mobile Menu Toggle
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+}
+
+// 4. Role Typing Rotator
 const roles = [
-  'Data Analyst',
-  'BCA Data Science Undergraduate',
-  'Python & SQL Practitioner',
-  'BI & KPI Dashboard Builder'
+  'Entry-Level Data Analyst',
+  'BCA Data Science (CGPA 7.64)',
+  'Python · SQL · Power BI',
+  'Machine Learning & BI Builder'
 ];
 const roleTyped = document.getElementById('roleTyped');
 let roleIdx = 0;
@@ -151,10 +171,6 @@ let deleting = false;
 
 function tickRole() {
   if (!roleTyped) return;
-  if (reducedMotion.matches) {
-    roleTyped.textContent = roles[0];
-    return;
-  }
   const current = roles[roleIdx];
   if (!deleting) {
     charIdx++;
@@ -164,7 +180,7 @@ function tickRole() {
       setTimeout(tickRole, 1800);
       return;
     }
-    setTimeout(tickRole, 65);
+    setTimeout(tickRole, 60);
   } else {
     charIdx--;
     roleTyped.textContent = current.slice(0, charIdx);
@@ -174,29 +190,23 @@ function tickRole() {
       setTimeout(tickRole, 300);
       return;
     }
-    setTimeout(tickRole, 35);
+    setTimeout(tickRole, 32);
   }
 }
-if (reducedMotion.matches && roleTyped) {
-  roleTyped.textContent = roles[0];
-} else {
-  tickRole();
-}
+tickRole();
 
-// 4. IntersectionObserver for Reveal, Counters, and Skill Bars
+// 5. IntersectionObserver for Reveal, Counters, and Skill Bars
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('visible');
 
-      // Animate skill bars inside revealed cards
       entry.target.querySelectorAll('.skill-fill').forEach((bar) => {
         const w = bar.getAttribute('data-width');
         if (w) bar.style.width = `${w}%`;
       });
 
-      // Animate KPI counters
       entry.target.querySelectorAll('.kpi-value[data-target]').forEach((el) => {
         if (el.dataset.animated) return;
         el.dataset.animated = 'true';
@@ -217,12 +227,24 @@ const revealObserver = new IntersectionObserver(
       revealObserver.unobserve(entry.target);
     });
   },
-  { threshold: 0.14 }
+  { threshold: 0.12 }
 );
 
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+document.querySelectorAll('.hero .kpi-value[data-target]').forEach((el) => {
+  const target = Number(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min((now - start) / 1200, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = `${Math.round(target * eased)}${suffix}`;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  setTimeout(() => requestAnimationFrame(step), 750);
+});
 
-// 5. Background Interactive Data Constellation Canvas
+// 6. Background Interactive Data Constellation Canvas
 const bgCanvas = document.getElementById('bgCanvas');
 const bgCtx = bgCanvas ? bgCanvas.getContext('2d') : null;
 let nodes = [];
@@ -237,13 +259,13 @@ function resizeBg() {
   if (!bgCanvas) return;
   bgCanvas.width = window.innerWidth;
   bgCanvas.height = window.innerHeight;
-  const count = Math.min(70, Math.floor((bgCanvas.width * bgCanvas.height) / 22000));
+  const count = Math.min(75, Math.floor((bgCanvas.width * bgCanvas.height) / 20000));
   nodes = Array.from({ length: count }, () => ({
     x: Math.random() * bgCanvas.width,
     y: Math.random() * bgCanvas.height,
-    vx: (Math.random() - 0.5) * 0.45,
-    vy: (Math.random() - 0.5) * 0.45,
-    r: Math.random() * 1.8 + 1
+    vx: (Math.random() - 0.5) * 0.5,
+    vy: (Math.random() - 0.5) * 0.5,
+    r: Math.random() * 2 + 1
   }));
 }
 
@@ -259,44 +281,40 @@ function drawBg() {
     if (n.x < 0 || n.x > bgCanvas.width) n.vx *= -1;
     if (n.y < 0 || n.y > bgCanvas.height) n.vy *= -1;
 
-    // Gentle attraction near cursor
     const dxM = mouse.x - n.x;
     const dyM = mouse.y - n.y;
     const distM = Math.hypot(dxM, dyM);
-    if (distM < 150 && distM > 0) {
-      n.x += dxM * 0.004;
-      n.y += dyM * 0.004;
+    if (distM < 160 && distM > 0) {
+      n.x += dxM * 0.0045;
+      n.y += dyM * 0.0045;
     }
 
     bgCtx.beginPath();
     bgCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-    bgCtx.fillStyle = 'rgba(0, 240, 255, 0.55)';
+    bgCtx.fillStyle = 'rgba(0, 240, 255, 0.58)';
     bgCtx.fill();
 
     for (let j = i + 1; j < nodes.length; j++) {
       const m = nodes[j];
       const dist = Math.hypot(n.x - m.x, n.y - m.y);
-      if (dist < 130) {
+      if (dist < 135) {
         bgCtx.beginPath();
         bgCtx.moveTo(n.x, n.y);
         bgCtx.lineTo(m.x, m.y);
-        bgCtx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 130) * 0.16})`;
+        bgCtx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 135) * 0.17})`;
         bgCtx.lineWidth = 1;
         bgCtx.stroke();
       }
     }
   }
-  if (motionCanRun()) requestAnimationFrame(drawBg);
+  requestAnimationFrame(drawBg);
 }
 
 resizeBg();
-window.addEventListener('resize', () => {
-  resizeBg();
-  if (!motionCanRun()) drawBg();
-});
+window.addEventListener('resize', resizeBg);
 drawBg();
 
-// 6. Hero Live Telemetry Streaming Chart
+// 7. Hero Live Telemetry Streaming Chart
 const heroCanvas = document.getElementById('heroChart');
 const heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
 let heroPhase = 0;
@@ -307,7 +325,6 @@ function drawHeroChart() {
   const h = heroCanvas.height;
   heroCtx.clearRect(0, 0, w, h);
 
-  // Subtle grid
   heroCtx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
   heroCtx.lineWidth = 1;
   for (let y = 30; y < h; y += 40) {
@@ -317,13 +334,9 @@ function drawHeroChart() {
     heroCtx.stroke();
   }
 
-  // Primary signal curve
   heroCtx.beginPath();
   for (let x = 0; x <= w; x += 6) {
-    const y =
-      h * 0.52 +
-      Math.sin(x * 0.025 + heroPhase) * 34 +
-      Math.cos(x * 0.055 - heroPhase * 0.7) * 16;
+    const y = h * 0.52 + Math.sin(x * 0.025 + heroPhase) * 34 + Math.cos(x * 0.055 - heroPhase * 0.7) * 16;
     if (x === 0) heroCtx.moveTo(x, y);
     else heroCtx.lineTo(x, y);
   }
@@ -331,7 +344,15 @@ function drawHeroChart() {
   heroCtx.lineWidth = 2.5;
   heroCtx.stroke();
 
-  // Moving Average dashed curve
+  heroCtx.lineTo(w, h);
+  heroCtx.lineTo(0, h);
+  heroCtx.closePath();
+  const areaGrad = heroCtx.createLinearGradient(0, 0, 0, h);
+  areaGrad.addColorStop(0, 'rgba(0, 240, 255, 0.16)');
+  areaGrad.addColorStop(1, 'rgba(0, 240, 255, 0)');
+  heroCtx.fillStyle = areaGrad;
+  heroCtx.fill();
+
   heroCtx.beginPath();
   heroCtx.setLineDash([5, 5]);
   for (let x = 0; x <= w; x += 8) {
@@ -344,41 +365,39 @@ function drawHeroChart() {
   heroCtx.stroke();
   heroCtx.setLineDash([]);
 
-  if (motionCanRun()) {
-    heroPhase += 0.03;
-    requestAnimationFrame(drawHeroChart);
-  }
+  heroPhase += 0.032;
+  requestAnimationFrame(drawHeroChart);
 }
 drawHeroChart();
 
-document.addEventListener('visibilitychange', () => {
-  if (motionCanRun()) {
-    drawBg();
-    drawHeroChart();
-  }
-});
-
-reducedMotion.addEventListener?.('change', (event) => {
-  if (event.matches && roleTyped) roleTyped.textContent = roles[0];
-  else tickRole();
-  drawBg();
-  drawHeroChart();
-});
-
-// 7. Interactive Analytics Lab Chart
+// 8. Animated Interactive Analytics Lab Chart
 const labCanvas = document.getElementById('labCanvas');
 const labCtx = labCanvas ? labCanvas.getContext('2d') : null;
 const labStatBadge = document.getElementById('labStatBadge');
 const labCaption = document.getElementById('labCaption');
 let labMode = 'rsi';
+let labAnimId = null;
 
-function renderLabChart(mode) {
+function animateLabChart(mode) {
   if (!labCtx || !labCanvas) return;
+  if (labAnimId) cancelAnimationFrame(labAnimId);
+  const start = performance.now();
+  const duration = 650;
+
+  function frame(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    renderLabChart(mode, eased);
+    if (progress < 1) labAnimId = requestAnimationFrame(frame);
+  }
+  labAnimId = requestAnimationFrame(frame);
+}
+
+function renderLabChart(mode, progress = 1) {
   const w = labCanvas.width;
   const h = labCanvas.height;
   labCtx.clearRect(0, 0, w, h);
 
-  // Grid
   labCtx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
   labCtx.lineWidth = 1;
   for (let y = 40; y < h; y += 50) {
@@ -391,8 +410,8 @@ function renderLabChart(mode) {
   if (mode === 'rsi') {
     const prices = [120, 128, 124, 136, 145, 140, 152, 164, 159, 174, 188, 183, 198, 210];
     const ma = [122, 125, 126, 130, 136, 139, 144, 150, 154, 161, 169, 174, 182, 191];
-    drawLineSeries(prices, '#00f0ff', 110, 220, w, h);
-    drawLineSeries(ma, '#10b981', 110, 220, w, h);
+    drawLineSeries(prices, '#00f0ff', 110, 220, w, h, progress);
+    drawLineSeries(ma, '#10b981', 110, 220, w, h, progress);
     labStatBadge.innerHTML = 'Signal: <strong>BULLISH CROSSOVER (RSI 62.4)</strong>';
     labCaption.innerHTML =
       'Simulating price series (cyan) vs. Moving Average (emerald) from FastAPI <code>analysis_engine.py</code> in <code>ai-trade-analysis</code>.';
@@ -404,7 +423,7 @@ function renderLabChart(mode) {
 
     days.forEach((day, idx) => {
       const x = 80 + idx * gap;
-      const barH = (counts[idx] / 60) * (h - 90);
+      const barH = (counts[idx] / 60) * (h - 90) * progress;
       const y = h - 45 - barH;
 
       const grad = labCtx.createLinearGradient(0, y, 0, h - 45);
@@ -415,7 +434,7 @@ function renderLabChart(mode) {
 
       labCtx.fillStyle = '#e2e8f0';
       labCtx.font = '13px JetBrains Mono, monospace';
-      labCtx.fillText(counts[idx], x + 24, y - 8);
+      labCtx.fillText(Math.round(counts[idx] * progress), x + 24, y - 8);
       labCtx.fillStyle = '#94a3b8';
       labCtx.fillText(day, x + 22, h - 20);
     });
@@ -425,10 +444,10 @@ function renderLabChart(mode) {
       'Simulated daily face-recognition check-in KPIs queried from SQLite <code>attendance.db</code> in <code>attendance-app-render</code>.';
   } else if (mode === 'stack') {
     const items = [
-      { label: 'Python (FastAPI / Flask / CV)', pct: 92, color: '#00f0ff' },
-      { label: 'SQL & SQLite Analytics', pct: 86, color: '#10b981' },
-      { label: 'JavaScript (Express / Leaflet)', pct: 84, color: '#8b5cf6' },
-      { label: 'Docker & Render Cloud', pct: 80, color: '#f59e0b' }
+      { label: 'Python (Pandas / FastAPI / Flask)', pct: 92, color: '#00f0ff' },
+      { label: 'SQL, MySQL & SQLite', pct: 89, color: '#10b981' },
+      { label: 'Power BI, Matplotlib & Seaborn', pct: 90, color: '#8b5cf6' },
+      { label: 'Scikit-learn, SHAP & OpenCV', pct: 85, color: '#f59e0b' }
     ];
     items.forEach((item, idx) => {
       const y = 48 + idx * 60;
@@ -440,44 +459,45 @@ function renderLabChart(mode) {
       labCtx.fillRect(320, y - 14, w - 390, 18);
 
       labCtx.fillStyle = item.color;
-      labCtx.fillRect(320, y - 14, ((w - 390) * item.pct) / 100, 18);
+      labCtx.fillRect(320, y - 14, ((w - 390) * item.pct * progress) / 100, 18);
 
       labCtx.fillStyle = '#cbd5e1';
       labCtx.font = '13px JetBrains Mono, monospace';
-      labCtx.fillText(`${item.pct}%`, w - 58, y);
+      labCtx.fillText(`${Math.round(item.pct * progress)}%`, w - 58, y);
     });
 
-    labStatBadge.innerHTML = 'Repositories: <strong>4 Public Projects Analyzed</strong>';
+    labStatBadge.innerHTML = 'Profile: <strong>BCA Data Science + Besant Training</strong>';
     labCaption.innerHTML =
-      'Technology footprint aggregated across all 4 repositories on <code>github.com/janakiraman-arch</code>.';
+      'Core Data Analyst &amp; ML stack across resume training and 4 public repositories on <code>github.com/janakiraman-arch</code>.';
   }
 }
 
-function drawLineSeries(data, color, minV, maxV, w, h) {
+function drawLineSeries(data, color, minV, maxV, w, h, progress) {
   const padX = 50;
   const padY = 35;
   const usableW = w - padX * 2;
   const usableH = h - padY * 2;
+  const maxIndex = Math.max(1, Math.floor((data.length - 1) * progress));
 
   labCtx.beginPath();
-  data.forEach((val, i) => {
+  for (let i = 0; i <= maxIndex; i++) {
     const x = padX + (i / (data.length - 1)) * usableW;
-    const y = padY + usableH - ((val - minV) / (maxV - minV)) * usableH;
+    const y = padY + usableH - ((data[i] - minV) / (maxV - minV)) * usableH;
     if (i === 0) labCtx.moveTo(x, y);
     else labCtx.lineTo(x, y);
-  });
+  }
   labCtx.strokeStyle = color;
   labCtx.lineWidth = 3;
   labCtx.stroke();
 
-  data.forEach((val, i) => {
+  for (let i = 0; i <= maxIndex; i++) {
     const x = padX + (i / (data.length - 1)) * usableW;
-    const y = padY + usableH - ((val - minV) / (maxV - minV)) * usableH;
+    const y = padY + usableH - ((data[i] - minV) / (maxV - minV)) * usableH;
     labCtx.beginPath();
     labCtx.arc(x, y, 4, 0, Math.PI * 2);
     labCtx.fillStyle = color;
     labCtx.fill();
-  });
+  }
 }
 
 document.querySelectorAll('.lab-tab').forEach((tab) => {
@@ -485,12 +505,12 @@ document.querySelectorAll('.lab-tab').forEach((tab) => {
     document.querySelectorAll('.lab-tab').forEach((t) => t.classList.remove('active'));
     tab.classList.add('active');
     labMode = tab.dataset.mode;
-    renderLabChart(labMode);
+    animateLabChart(labMode);
   });
 });
-renderLabChart(labMode);
+animateLabChart(labMode);
 
-// 8. Skill & Project Filtering
+// 9. Skill & Project Filtering
 function setupFilter(containerId, itemSelector) {
   const bar = document.getElementById(containerId);
   if (!bar) return;
@@ -509,7 +529,7 @@ function setupFilter(containerId, itemSelector) {
 setupFilter('skillFilters', '.skill-card');
 setupFilter('projectFilters', '.project-card');
 
-// 9. Project Deep-Dive Modal
+// 10. Project Deep-Dive Modal
 const projectModal = document.getElementById('projectModal');
 const projectModalBody = document.getElementById('projectModalBody');
 const closeProjectModal = document.getElementById('closeProjectModal');
@@ -561,7 +581,7 @@ if (closeProjectModal) {
   });
 }
 
-// 10. Resume Modal & Print
+// 11. Resume Modal & Print
 const resumeModal = document.getElementById('resumeModal');
 const openResumeBtn = document.getElementById('openResumeBtn');
 const heroResumeBtn = document.getElementById('heroResumeBtn');
@@ -583,7 +603,6 @@ if (heroResumeBtn) heroResumeBtn.addEventListener('click', openResume);
 if (closeResumeModal) closeResumeModal.addEventListener('click', closeResume);
 if (printResumeBtn) printResumeBtn.addEventListener('click', () => window.print());
 
-// Close modals on backdrop click or Escape
 [projectModal, resumeModal].forEach((modal) => {
   if (!modal) return;
   modal.addEventListener('click', (e) => {
@@ -605,7 +624,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// 11. Copy GitHub URL & Contact Form
+// 12. Copy GitHub URL & Contact Form
 const copyGithubBtn = document.getElementById('copyGithubBtn');
 if (copyGithubBtn) {
   copyGithubBtn.addEventListener('click', async () => {
@@ -613,7 +632,7 @@ if (copyGithubBtn) {
       await navigator.clipboard.writeText('https://github.com/janakiraman-arch');
       copyGithubBtn.innerHTML = '<strong>Copied!</strong>';
       setTimeout(() => {
-        copyGithubBtn.innerHTML = '<span>Copy Profile URL</span>';
+        copyGithubBtn.innerHTML = '<span>Copy GitHub URL</span>';
       }, 1800);
     } catch {
       copyGithubBtn.innerHTML = '<strong>github.com/janakiraman-arch</strong>';
