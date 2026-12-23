@@ -160,7 +160,7 @@ if (menuToggle && navLinks) {
 // 4. Role Typing Rotator
 const roles = [
   'Entry-Level Data Analyst',
-  'BCA Data Science (CGPA 7.64)',
+  'BCA Data Science (CGPA 7.61)',
   'Python · SQL · Power BI',
   'Machine Learning & BI Builder'
 ];
